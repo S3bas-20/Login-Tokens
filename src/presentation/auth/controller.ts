@@ -18,7 +18,7 @@ export class AuthController {
         console.log(error)
         return res.status(500).json({ error: 'Internal server error' })
     }
-
+/** 
     registerUser = (req:Request, res:Response) => { 
         const [error, registerUserDto] = RegisterUserDto.create(req.body)
 
@@ -31,8 +31,31 @@ export class AuthController {
             .then((data)=> res.json(data))
             .catch(error=> this.handleError(error, res))
     }
+*/
+registerUser = (req:Request, res:Response) => { 
 
+    console.log("REQUEST BODY:", req.body)   // 👈 ver qué llega desde Postman
 
+    const [error, registerUserDto] = RegisterUserDto.create(req.body)
+
+    if(error){
+        console.log("DTO ERROR:", error)     // 👈 error de validación
+        return res.status(400).json({ error })
+    }
+
+    console.log("DTO OK:", registerUserDto)  // 👈 DTO creado correctamente
+
+    new RegisterUserCase(this.authRepository)
+        .execute(registerUserDto!)
+        .then((data)=> {
+            console.log("USER CREATED:", data)  // 👈 si todo funciona
+            res.json(data)
+        })
+        .catch(error=> {
+            console.log("REGISTER ERROR:", error) // 👈 error real
+            this.handleError(error, res)
+        })
+}
     getUsers = (req:Request, res:Response) => {
 
         UserModel.find()

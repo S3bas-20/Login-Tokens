@@ -67,13 +67,15 @@ export class AuthDataSourceImpl implements AuthDatasource {
                 password: passwordHash
             })
             
-            await user.save()
+            //await user.save()
 
 
             // 4. Mapear la respuesta a UserEntity y retornarlo
             return UserMapper.userEntityFromObject( user )
             
-        } catch (error) {
+        } 
+        /**
+       catch (error) {
             if( error instanceof CustomError ){
                 throw error
             }
@@ -81,6 +83,16 @@ export class AuthDataSourceImpl implements AuthDatasource {
             throw CustomError.internalServer()
 
         }
+    */
+   catch (error) {
+    console.log("MONGO ERROR:", error)
+
+    if( error instanceof CustomError ){
+        throw error
+    }
+
+    throw CustomError.internalServer()
+}
     }
 
 }
